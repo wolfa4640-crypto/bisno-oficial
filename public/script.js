@@ -2902,19 +2902,7 @@ function configurarFormularios() {
     catch (e) { mostrarMensagem(e.message || "Não foi possível pedir a recuperação.", "erro"); }
   });
 
-  $("#perfil-foto-input")?.addEventListener("change", evento => {
-    const ficheiro = evento.currentTarget.files?.[0];
-    if (!ficheiro) return;
-    if (ficheiro.size > LIMITE_IMAGEM) {
-      mostrarMensagem("A fotografia do perfil não pode ultrapassar 5 MB.", "erro");
-      evento.currentTarget.value = "";
-      return;
-    }
-    const foto = $("#foto-perfil"), fallback = $("#perfil-sem-foto");
-    if (foto) { foto.src = URL.createObjectURL(ficheiro); foto.hidden = false; }
-    if (fallback) fallback.hidden = true;
-  });
-  $("#perfil-capa-clicavel")?.addEventListener("click", () => $("#perfil-capa-input")?.click());
+  $("#perfil-capa-clicavel")?.addEventListener("click", () => $("#perfil-capa-input")?.click());
   $("#perfil-avatar-clicavel")?.addEventListener("click", () => $("#perfil-foto-input")?.click());
   $("#perfil-capa-input")?.addEventListener("change", evento => {
     const file = evento.currentTarget.files?.[0];
