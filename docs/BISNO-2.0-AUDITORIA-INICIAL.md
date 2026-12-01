@@ -68,3 +68,17 @@ O ficheiro `public/_worker.js` agora encaminha **todas as rotas** para o Express
 **Configuração obrigatória no Pages:** `BISNO_API_ORIGIN=https://bisno-oficial.onrender.com` em runtime variables, para Preview e Production. Sem esta variável o Worker devolve 503 de forma explícita.
 
 **Não promover para produção sem validar** o backend Express ativo, cookies `bisno.sid`, login/logout, sessão persistente, uploads autenticados e a proteção da rota `/admin`.
+
+
+## Cloudflare Pages staging — estado de configuração
+
+- Projeto Pages correto: `bisno-marketplace`.
+- URL prevista: `https://bisno-marketplace.pages.dev`.
+- Repositório ligado: `wolfa4640-crypto/bisno-oficial`.
+- Branch de produção: `bisno-2.0/reforma-inicial`.
+- Framework preset: None.
+- Build command: vazio.
+- Output directory: `public`.
+- Runtime variable `BISNO_API_ORIGIN`: configurada em Production e Preview com a origem do Express existente.
+- A inspeção do painel encontrou zero deployments listados, apesar da ligação GitHub. Esta atualização documental gera um novo commit na branch para solicitar o primeiro deployment automático.
+- Validar o URL Pages depois do deployment e testar o proxy de ponta a ponta antes de anunciar o endereço.
