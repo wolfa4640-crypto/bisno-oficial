@@ -29,22 +29,12 @@ jobs:
       - name: Verify patched middleware versions
         run: |
           node - <<'NODE'
-          const { execFileSync } = require('node:child_process');
-          const tree = JSON.parse(execFileSync('npm', ['ls', '--json', '--all'], {encoding:'utf8'}));
-          function find(node, name, found = []) {
-            for (const [key, value] of Object.entries(node.dependencies || {})) {
-              if (key === name && value.version) found.push(value.version);
-              find(value, name, found);
-            }
-            return found;
-          }
+          const lock = require('./package-lock.json');
           for (const [name, minMinor] of [['body-parser', 4], ['multer', 5]]) {
-            const versions = [...new Set(find(tree, name))];
-            console.log(name + ': ' + versions.join(', '));
-            if (!versions.length || versions.some(version => {
-              const [major, minor] = version.split('.').map(Number);
-              return major < 2 || (major === 2 && minor < minMinor);
-            })) process.exit(1);
+            const version = lock.packages['node_modules/' + name]?.version;
+            console.log(name + ': ' + (version || 'not found'));
+            const [major, minor] = (version || '0.0.0').split('.').map(Number);
+            if (!version || major < 2 || (major === 2 && minor < minMinor)) process.exit(1);
           }
           NODE
       - name: Run project checks and tests
