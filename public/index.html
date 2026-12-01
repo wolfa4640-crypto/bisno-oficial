@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Bisno | Compra e vende em Angola">
   <meta name="twitter:description" content="Descobre produtos, publica anúncios e combina diretamente com vendedores em Angola.">
   <title>Bisno Angola | Marketplace de compra e venda</title>
-  <link rel="stylesheet" href="/bisno-unified.css?v=20261201-reform">
+  <link rel="stylesheet" href="/bisno-unified.css?v=20261202-alpha">
 
   <script src="/script.js?v=20261124-banner-admin-v1" defer></script>
   <script src="/pwa-register.js" defer></script>
@@ -44,6 +44,8 @@
       <div class="topo-slogan">
         Compra e vende em Angola
       </div>
+
+      <a class="topo-admin-link" id="topo-admin-link" href="/admin" hidden><span aria-hidden="true">◆</span> Administração</a>
 
       <button type="button" id="botao-abrir-pesquisa" class="botao-abrir-pesquisa" aria-label="Abrir pesquisa e filtros" aria-expanded="false" aria-controls="painel-pesquisa" title="Pesquisar"><svg class="bisno-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
       <button type="button" id="botao-abrir-menu" class="botao-menu-superior" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-superior">☰</button>
@@ -115,6 +117,7 @@
   <div id="menu-superior" class="bisno-menu-overlay" hidden>
     <button type="button" class="bisno-fechar-overlay" data-fechar-overlay aria-label="Fechar menu">×</button>
     <h2>Menu</h2>
+    <a href="/admin" id="menu-admin-link" class="bisno-menu-admin-link" hidden><span aria-hidden="true">◆</span> Painel de administração</a>
     <button type="button" data-menu-acao="notifications"><svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg> Notificações</button>
     <button type="button" data-menu-acao="messages"><svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-6a7.5 7.5 0 1 1 17-3.5Z"/></svg> Mensagens</button>
     <button type="button" data-menu-acao="stores"><svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-1.5-6h-15L3 10Z"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg> Explorar lojas</button>
