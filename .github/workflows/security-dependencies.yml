@@ -23,7 +23,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Regenerate lockfile from declared dependency ranges
-        run: npm install --package-lock-only --ignore-scripts
+        run: npm update body-parser multer --package-lock-only --ignore-scripts
       - name: Install exactly from refreshed lockfile
         run: npm ci
       - name: Verify patched middleware versions
