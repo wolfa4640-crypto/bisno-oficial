@@ -11,17 +11,17 @@ const css = fs.readFileSync(path.join(root, "public", "bisno-unified.css"), "utf
 const script = fs.readFileSync(path.join(root, "public", "script.js"), "utf8");
 
 test("a página principal carrega apenas o sistema visual unificado", () => {
-  const stylesheets = [...html.matchAll(/<link\\b[^>]*rel=["']stylesheet["'][^>]*>/gi)];
+  const stylesheets = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)];
   assert.equal(stylesheets.length, 1);
-  assert.match(stylesheets[0][0], /\\/bisno-unified\\.css/);
-  assert.doesNotMatch(html, /<style\\b/i);
+  assert.match(stylesheets[0][0], /\/bisno-unified\.css/);
+  assert.doesNotMatch(html, /<style\b/i);
 });
 
 test("o sistema visual preserva navegação móvel e acessibilidade", () => {
-  assert.match(css, /@media\\s*\\(max-width:\\s*640px\\)/);
-  assert.match(css, /bottom:\\s*0!important/);
+  assert.match(css, /@media\s*\(max-width:\s*640px\)/);
+  assert.match(css, /bottom:\s*0!important/);
   assert.match(css, /:focus-visible/);
-  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
 test("o catálogo mantém as seis categorias e a navegação de lojas", () => {
@@ -35,6 +35,6 @@ test("o catálogo mantém as seis categorias e a navegação de lojas", () => {
 test("os fluxos essenciais de publicação continuam ligados", () => {
   assert.match(html, /id=["']form-anuncio["']/);
   assert.match(html, /id=["']form-pedido-procura["']/);
-  assert.match(script, /pedidoAPI\\("\/api\\/products"/);
-  assert.match(script, /pedidoAPI\\("\/api\\/wanted"/);
+  assert.match(script, /pedidoAPI\("\/api\/products"/);
+  assert.match(script, /pedidoAPI\("\/api\/wanted"/);
 });
