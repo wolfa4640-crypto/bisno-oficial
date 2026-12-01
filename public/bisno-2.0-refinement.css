@@ -1,0 +1,62 @@
+/* BISNO 2.0 — camada de refinamento visual, aplicada sobre os componentes existentes */
+:root{
+  --bisno-brand:#0d7045;--bisno-brand-dark:#095332;--bisno-brand-deep:#063f27;
+  --bisno-brand-soft:#e9f5ed;--bisno-accent:#f0b84b;
+  --bisno-surface:#fff;--bisno-page:#f4f7f5;--bisno-text:#172820;
+  --bisno-muted:#64746b;--bisno-line:#dfe8e2;
+  --bisno-shadow-soft:0 6px 24px rgba(13,57,35,.06);
+  --bisno-shadow-card:0 12px 30px rgba(13,57,35,.10);
+  --bisno-radius-lg:20px;--bisno-radius-md:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bisno-page);color:var(--bisno-text);-webkit-font-smoothing:antialiased}
+button,a,input,select,textarea{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:active,.bisno-nav a:active{transform:scale(.985)}
+.topo{backdrop-filter:saturate(1.2) blur(12px);background:rgba(255,255,255,.94)}
+.topo-conteudo{gap:clamp(8px,1.4vw,18px)}
+.logo-simbolo{box-shadow:0 5px 14px rgba(13,112,69,.18)}
+.bisno-nav{backdrop-filter:blur(12px)}
+.bisno-nav-inner{align-items:center}
+.bisno-nav a{transition:color .18s ease,background .18s ease,transform .18s ease}
+.bisno-nav a:hover:not(.nav-publish){background:#f0f6f2;color:var(--bisno-brand-dark)}
+.container{max-width:1440px}
+#area-produtos.painel{background:rgba(255,255,255,.94);border:1px solid rgba(222,232,226,.85);box-shadow:0 8px 28px rgba(12,55,34,.045)}
+.bisno-banner-anuncios{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 82% 22%,rgba(160,237,190,.28),transparent 34%),linear-gradient(118deg,#073f29 0%,#0d7045 58%,#21885a 100%)}
+.bisno-banner-anuncios:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,35,22,.15),transparent 70%);pointer-events:none}
+.bisno-banner-anuncios h2{font-weight:850;text-wrap:balance}
+.bisno-banner-anuncios p{line-height:1.65}
+.bisno-banner-botao{font-weight:800;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.bisno-banner-botao:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.17)}
+.cabecalho-produtos{align-items:center}
+#lista-produtos .cartao-produto{overflow:hidden;background:#fff;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#lista-produtos .cartao-produto .imagem-produto{object-fit:cover}
+#lista-produtos .cartao-produto h3{line-height:1.4;text-wrap:pretty}
+#lista-produtos .cartao-produto p.preco{font-variant-numeric:tabular-nums;font-weight:850}
+.painel,.painel-secundario{box-shadow:var(--bisno-shadow-soft)}
+input,select,textarea{min-width:0;max-width:100%;background-color:#fff}
+input:focus,select:focus,textarea:focus{outline:none}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #2c9c68;outline-offset:3px}
+button:disabled{transform:none!important}
+.bisno-menu-overlay{backdrop-filter:blur(16px);border-color:rgba(210,225,216,.8);box-shadow:0 24px 70px rgba(3,31,18,.25)}
+.bisno-menu-overlay>button:not(.bisno-fechar-overlay){transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.bisno-menu-overlay>button:not(.bisno-fechar-overlay):hover{background:var(--bisno-brand-soft);border-color:#b8d8c4;transform:translateX(2px)}
+#mensagem{border:1px solid var(--bisno-line);box-shadow:var(--bisno-shadow-soft)}
+footer{background:linear-gradient(145deg,#082f20,#0b3d28)!important}
+@media(min-width:721px){
+  .bisno-nav-inner{gap:clamp(6px,1.6vw,22px)}
+  #lista-produtos .cartao-produto:hover{transform:translateY(-3px)}
+}
+@media(max-width:720px){
+  .topo{position:relative}
+  .bisno-nav-inner{align-items:stretch}
+  .bisno-nav a,.bisno-nav a.nav-publish{min-height:48px}
+  #area-produtos.painel{border-radius:16px;background:#fff}
+  .bisno-banner-anuncios{box-shadow:0 10px 24px rgba(8,61,38,.15)}
+  #lista-produtos .cartao-produto{box-shadow:0 3px 10px rgba(17,60,37,.04)}
+  #lista-produtos .cartao-produto .imagem-produto{object-fit:cover}
+  input,select,textarea{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
