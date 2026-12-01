@@ -50,3 +50,16 @@ Ramo de trabalho: `bisno-2.0/reforma-inicial`
 - Não foram alteradas tabelas, dados, credenciais ou variáveis de ambiente.
 - A camada CSS e a documentação precisam de CI e validação visual no preview antes de serem consideradas aprovadas.
 - Não se deve mudar DNS, desligar Render ou alterar a origem de produção até a camada de proxy e o plano de rollback estarem testados.
+
+
+## Proxy Cloudflare Pages — implementação inicial
+
+Foi adicionado `public/_worker.js` para o modo avançado do Cloudflare Pages:
+- Os pedidos estáticos seguem para `env.ASSETS.fetch(request)`.
+- Apenas `/api/*`, `/admin` e `/uploads/*` são encaminhados para `BISNO_API_ORIGIN`.
+- A origem é validada como HTTPS e não pode apontar para o próprio domínio.
+- São encaminhados cookies e cabeçalhos de sessão, acrescentando `X-Forwarded-Host`, `X-Forwarded-Proto` e o IP do cliente.
+- Redirecionamentos absolutos da origem são reescritos para o domínio público.
+- Não existe origem backend fixa no código: a variável deve ser configurada no ambiente Cloudflare Pages.
+
+**Antes de criar o projeto Pages:** confirmar a URL de origem Express ativa e configurar `BISNO_API_ORIGIN` no ambiente de preview. Testar cookies `bisno.sid`, login/logout, uploads autenticados e respostas de erro. O Worker não deve ser promovido para produção sem esses testes.
