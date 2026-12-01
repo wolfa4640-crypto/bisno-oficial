@@ -1,12 +1,9 @@
-/* Cloudflare Pages Advanced Mode — encaminha apenas rotas dinâmicas
-   para o backend Express existente. Os ficheiros estáticos continuam em Pages. */
-function isBackendRoute(pathname) {
-  return pathname === "/admin"
-    || pathname.startsWith("/api/")
-    || pathname === "/uploads"
-    || pathname.startsWith("/uploads/");
-}
-
+/* BISNO — Cloudflare Pages reverse proxy
+   Encaminha TODAS as rotas para o Express para preservar:
+   - a proteção de sessão da página inicial e da administração;
+   - autenticação, APIs, uploads e ficheiros estáticos;
+   - cookies de sessão no mesmo domínio público.
+*/
 function jsonError(status, message) {
   return new Response(JSON.stringify({ erro: message }), {
     status,
@@ -21,14 +18,10 @@ function jsonError(status, message) {
 export default {
   async fetch(request, env) {
     const incoming = new URL(request.url);
-
-    if (!isBackendRoute(incoming.pathname)) {
-      return env.ASSETS.fetch(request);
-    }
-
     const configuredOrigin = String(env.BISNO_API_ORIGIN || "").trim();
+
     if (!configuredOrigin) {
-      return jsonError(503, "O backend do Bisno ainda não está configurado.");
+      return jsonError(503, "O servidor do Bisno ainda não está configurado.");
     }
 
     let backend;
@@ -48,6 +41,7 @@ export default {
     const headers = new Headers(request.headers);
     headers.set("x-forwarded-host", incoming.host);
     headers.set("x-forwarded-proto", "https");
+
     const clientIp = request.headers.get("cf-connecting-ip");
     if (clientIp) headers.set("x-forwarded-for", clientIp);
 
@@ -63,7 +57,7 @@ export default {
       }
       upstreamRequest = new Request(target.toString(), init);
     } catch (_) {
-      return jsonError(400, "Não foi possível preparar o pedido ao backend.");
+      return jsonError(400, "Não foi possível preparar o pedido ao servidor.");
     }
 
     try {
@@ -78,14 +72,14 @@ export default {
             responseHeaders.set("location", incoming.origin + redirectUrl.pathname + redirectUrl.search + redirectUrl.hash);
           }
         } catch (_) {
-          // Mantém o cabeçalho original quando não é uma URL reescrevível.
+          // Preserva redirects que não sejam URLs válidas da origem.
         }
       }
 
+      responseHeaders.set("x-content-type-options", "nosniff");
       if (incoming.pathname.startsWith("/api/")) {
         responseHeaders.set("cache-control", "no-store");
       }
-      responseHeaders.set("x-content-type-options", "nosniff");
 
       return new Response(upstream.body, {
         status: upstream.status,
