@@ -671,10 +671,15 @@ function mostrarConta() {
   // Não reabrir #area-conta automaticamente ao atualizar a página.
   if (conta && !autenticado) conta.hidden = true;
   if (autenticacao) autenticacao.hidden = autenticado;
+  const administrador = autenticado && Boolean(utilizadorAtual?.isAdmin);
+  ["#admin-abrir", "#topo-admin-link", "#menu-admin-link"].forEach(seletor => {
+    const elemento = $(seletor);
+    if (elemento) elemento.hidden = !administrador;
+  });
 
   if (autenticado) {
     atualizarPerfil();
-    if ($("#admin-abrir")) $("#admin-abrir").hidden = !Boolean(utilizadorAtual.isAdmin);
+    if ($("#admin-abrir")) $("#admin-abrir").hidden = !Boolean(utilizadorAtual?.isAdmin);
     atualizarAreasSociais();
     carregarMeusAnuncios().catch(console.error);
   } else {
