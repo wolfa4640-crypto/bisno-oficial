@@ -32,6 +32,11 @@ test("o catálogo mantém as seis categorias e a navegação de lojas", () => {
   assert.match(html, /id=["']lista-produtos["']/);
 });
 
+test("a fotografia do perfil usa apenas um listener de pré-visualização", () => {
+  const handlers = script.match(/\\$\\("#perfil-foto-input"\\)\\?\\.addEventListener\\("change"/g) || [];
+  assert.equal(handlers.length, 1);
+});
+
 test("os fluxos essenciais de publicação continuam ligados", () => {
   assert.match(html, /id=["']form-anuncio["']/);
   assert.match(html, /id=["']form-pedido-procura["']/);
