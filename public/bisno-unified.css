@@ -4877,3 +4877,63 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .bisno-footer-conteudo{grid-template-columns:1fr!important;padding:35px 0 28px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* BISNO — acabamento visual e interação dos cartões */
+.bisno-categorias-v2 .bisno-categorias-lista button[aria-pressed="true"]{
+  border-color:var(--bisno-green)!important;
+  background:var(--bisno-green-soft)!important;
+  box-shadow:0 0 0 3px rgba(18,116,71,.10),0 8px 20px rgba(18,116,71,.08)!important;
+}
+.bisno-product-card .bisno-product-category{
+  color:var(--bisno-green)!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.055em!important;
+  text-transform:uppercase!important;
+  margin:0 0 4px!important;
+}
+.bisno-product-card h3{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  min-height:2.7em!important;
+  line-height:1.35!important;
+  font-size:15px!important;
+  font-weight:700!important;
+  color:var(--bisno-ink)!important;
+}
+.bisno-product-card .preco{
+  color:var(--bisno-green-dark)!important;
+  font-size:clamp(17px,2vw,21px)!important;
+  font-weight:900!important;
+  letter-spacing:-.45px!important;
+  margin:4px 0!important;
+}
+.bisno-product-card .bisno-product-location{
+  color:var(--bisno-muted)!important;
+  font-size:12px!important;
+}
+.bisno-product-card .bisno-card-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+}
+.bisno-product-card .bisno-card-actions>*{
+  flex:1 1 110px!important;
+  min-width:0!important;
+}
+.bisno-product-card .bisno-card-interest{
+  backdrop-filter:blur(10px)!important;
+}
+.bisno-buyer-requests-home .bisno-pedido-procura{
+  border:1px solid var(--bisno-border)!important;
+  border-radius:18px!important;
+  background:#fff!important;
+}
+@media(max-width:640px){
+ .bisno-product-card h3{font-size:13px!important;min-height:2.7em!important}
+ .bisno-product-card .preco{font-size:17px!important}
+ .bisno-product-card .bisno-card-actions>*{flex-basis:100%!important}
+}
