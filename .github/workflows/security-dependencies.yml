@@ -1,0 +1,65 @@
+name: Security dependency refresh
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - ".github/workflows/security-dependencies.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile from declared dependency ranges
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install exactly from refreshed lockfile
+        run: npm ci
+      - name: Verify patched middleware versions
+        run: |
+          node - <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          for (const name of ['body-parser', 'multer']) {
+            const version = JSON.parse(execFileSync('npm', ['ls', name, '--json', '--all'], {encoding:'utf8'})).dependencies?.[name]?.version;
+            console.log(name + ': ' + (version || 'not found'));
+            const [major, minor, patch] = (version || '0.0.0').split('.').map(Number);
+            if (name === 'body-parser' && (major < 2 || (major === 2 && minor < 4))) process.exit(1);
+            if (name === 'multer' && (major < 2 || (major === 2 && minor < 5))) process.exit(1);
+          }
+          NODE
+      - name: Run project checks and tests
+        run: npm test
+      - name: Confirm no high or critical dependency advisories
+        run: |
+          npm audit --json > audit.json || true
+          node - <<'NODE'
+          const audit = require('./audit.json');
+          const bad = Object.entries(audit.vulnerabilities || {}).filter(([,v]) => ['high','critical'].includes(v.severity));
+          if (bad.length) {
+            for (const [name,v] of bad) console.error(name + ': ' + v.severity);
+            process.exit(1);
+          }
+          console.log('No high or critical npm advisories.');
+          NODE
+      - name: Commit refreshed lockfile
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile already current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "Corrige dependências vulneráveis no lockfile [skip ci]"
+            git push origin HEAD:main
+          fi
