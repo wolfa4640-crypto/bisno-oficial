@@ -1,39 +1,43 @@
-BISNO MARKETPLACE SOCIAL v3.0 — SISTEMA DE LOJAS
+BISNO MARKETPLACE SOCIAL v3.0 — ANGOLA
 
-Inclui o marketplace inicial, contas, anúncios, perfis, mensagens/notificações já existentes e sistema de lojas:
-- qualquer utilizador autenticado pode ativar uma loja na própria conta;
-- painel privado da loja com visitas, seguidores, contactos e quantidade de anúncios;
-- contagem separada de visualizações da loja, seguidores e contactos iniciados por conversa;
-- cada visitante é contado no máximo uma vez por dia por loja (por sessão);
-- seguir/contatar a própria loja é bloqueado;
-- estatísticas armazenadas em SQLite.
+O Bisno é um marketplace para Angola. Permite publicar e descobrir anúncios, gerir perfis e lojas, trocar mensagens e acompanhar notificações. Comprador e vendedor combinam diretamente o pagamento e a entrega; o Bisno não processa pagamentos internos.
+
+ARQUITETURA ATUAL
+- Servidor: Node.js + Express 5 (CommonJS), iniciado por server.js.
+- Base de dados: PostgreSQL, compatível com Neon. A aplicação exige DATABASE_URL.
+- Sessões: express-session com connect-pg-simple, armazenadas em PostgreSQL.
+- Imagens: armazenamento S3-compatível configurado por variáveis AWS_*.
+- Frontend: ficheiros estáticos em public/, com PWA (manifest, service worker e registo).
 
 EXECUÇÃO LOCAL
-1. Instala Node.js LTS.
-2. Na pasta que contém server.js, executa: npm install
-3. Define SESSION_SECRET com pelo menos 32 caracteres aleatórios.
-4. Executa: npm start
-5. Abre http://localhost:3000
+1. Instala Node.js 22 LTS.
+2. Na raiz do projeto, executa: npm ci (ou npm install se o lockfile precisar de ser regenerado).
+3. Configura DATABASE_URL para uma base PostgreSQL de desenvolvimento.
+4. Define SESSION_SECRET com pelo menos 32 caracteres aleatórios.
+5. Configura as variáveis AWS_* necessárias para o armazenamento de imagens; sem elas, a verificação do armazenamento remoto pode falhar no arranque.
+6. Executa npm start.
+7. Abre http://localhost:3000.
 
-RENDER
-Build Command: npm install
-Start Command: npm start
-Environment: NODE_ENV=production, SESSION_SECRET=<chave aleatória com pelo menos 32 caracteres>.
+VARIÁVEIS IMPORTANTES
+- DATABASE_URL: ligação PostgreSQL/Neon.
+- SESSION_SECRET: segredo privado de sessões (mínimo 32 caracteres).
+- NODE_ENV: production, development ou test.
+- PG_POOL_MAX: limite opcional de ligações PostgreSQL.
+- PGSSL=disable: apenas para PostgreSQL local sem TLS; não usar como padrão em produção.
+- AWS_ENDPOINT_URL_S3, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY: configuração do armazenamento S3 compatível.
+- BISNO_STORAGE_BUCKET: bucket de imagens; por omissão, bisno-public.
 
-PERSISTÊNCIA REAL NO RENDER
-A instância gratuita padrão pode perder os ficheiros locais ao reiniciar ou fazer deploy. Para preservar base de dados, sessões e fotografias, adiciona um Persistent Disk (plano que suporte disco) com mount path /var/data e configura:
-DATA_DIR=/var/data
-UPLOADS_DIR=/var/data/uploads
-A aplicação cria a pasta de uploads automaticamente. A base de dados SQLite e a base de sessões ficarão dentro do disco persistente. Não guardar SESSION_SECRET no repositório.
+RENDER / BACKEND
+O backend Express pode permanecer no Render durante a preparação do frontend Cloudflare. Confirma no painel do serviço que DATABASE_URL, SESSION_SECRET e as variáveis AWS_* estão configuradas como variáveis privadas. Não guardar segredos no GitHub.
+
+CLOUDFLARE
+A interface pode ser publicada em Cloudflare Pages usando public/ como diretório estático, mas as rotas dinâmicas precisam de uma Pages Function/Worker de proxy para encaminhar /api/*, /admin e /uploads/* para o backend Express. Não publicar apenas os ficheiros estáticos como se isso incluísse o backend.
 
 TESTES
-Executa npm test para verificar sintaxe. Isto não substitui um teste end-to-end no Render.
+Executa npm test. O workflow GitHub Actions também executa npm ci e npm test com PostgreSQL de teste. Um resultado de CI não substitui os testes end-to-end no ambiente de staging.
 
-MÉTRICAS
-- Visitas: abertura de perfil público da loja, deduplicada por sessão e dia.
-- Seguidores: contas únicas que seguem a loja.
-- Contactos: clientes únicos por canal; o contacto interno é registado quando começa uma conversa sobre um anúncio. O endpoint de contacto WhatsApp está disponível para ligar ao botão WhatsApp na interface.
-- Anúncios: número de produtos do proprietário.
+PERSISTÊNCIA E SEGURANÇA
+Não reinicializar nem apagar a base de dados de produção. Fazer backup e validar restauração antes de qualquer migração. Nunca expor SESSION_SECRET, DATABASE_URL ou chaves AWS no frontend ou no repositório.
 
 PAGAMENTOS
 O Bisno não processa pagamentos. Comprador e vendedor combinam pagamento e entrega diretamente.
