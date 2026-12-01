@@ -7,6 +7,7 @@ on:
       - main
       - modernizacao/auditoria-e-seguranca
       - neon-postgres-migration
+      - bisno-2.0/reforma-inicial
 
 jobs:
   test:
@@ -62,5 +63,7 @@ jobs:
             }));
           }
           NODE
+      - name: Check Cloudflare Pages worker syntax
+        run: node --input-type=module --check < public/_worker.js
       - name: Check and run PostgreSQL integration tests
         run: npm test
