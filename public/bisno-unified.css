@@ -4855,6 +4855,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .bisno-banner-anuncios{min-height:215px!important}
 }
 @media(max-width:640px){
+ .bisno-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;z-index:9000!important;padding-bottom:env(safe-area-inset-bottom)!important}
  .topo-conteudo{width:calc(100% - 24px)!important;min-height:66px!important;gap:8px!important}
  .topo-slogan{font-size:12px!important}
  .topo-slogan-secundario{display:none!important}
