@@ -33,7 +33,7 @@ test("o catálogo mantém as seis categorias e a navegação de lojas", () => {
 });
 
 test("a fotografia do perfil usa apenas um listener de pré-visualização", () => {
-  const handlers = script.match(/\\$\\("#perfil-foto-input"\\)\\?\\.addEventListener\\("change"/g) || [];
+  const handlers = script.match(/\$\("#perfil-foto-input"\)\?\.addEventListener\("change"/g) || [];
   assert.equal(handlers.length, 1);
 });
 
