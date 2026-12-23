@@ -3556,6 +3556,7 @@ function configurarMenuPublicacao() {
     if (action === "accessibility") { document.body.classList.toggle("bisno-acessibilidade-grande"); mostrarMensagem(document.body.classList.contains("bisno-acessibilidade-grande") ? "Texto ampliado ativado." : "Texto ampliado desativado.", "info"); return; }
     if (!utilizadorAtual) { mostrarAba("login"); abrirPagina("area-autenticacao"); return; }
     if (action === "notifications") { abrirPagina("area-notificacoes"); abrirNotificacoesEMarcarLidas(); }
+    else if (action === "favorites") { const filtro = $("#filtro-favoritos"); if (filtro) filtro.value = "sim"; abrirPagina("area-produtos"); aplicarFiltros(); }
     else if (action === "messages") { abrirPagina("area-mensagens"); atualizarConversas(); }
     else if (action === "stores") { abrirPagina("area-diretorio-lojas"); carregarDiretorioLojas(); }
     else if (action === "wanted") { abrirPagina("area-pedidos-procura"); window.bisnoCarregarPedidosProcura?.(); }
