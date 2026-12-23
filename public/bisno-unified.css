@@ -5955,3 +5955,122 @@ hr{border-color:rgba(255,255,255,.09)!important}
 @media(prefers-reduced-motion:reduce){
   #area-produtos #lista-produtos .bisno-card-favorite{transition:none!important}
 }
+
+
+/* BISNO RESPONSIVE QUALITY LAYER — mobile first, tablet and desktop */
+:root{--bisno-page-max:1320px;--bisno-page-gutter:clamp(14px,3vw,34px);--bisno-mobile-nav-safe:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;min-width:320px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:88px}
+body{width:100%;max-width:100%;min-width:320px;margin:0;overflow-x:clip;overflow-wrap:anywhere}
+img,svg,video,canvas,iframe{max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0;font:inherit;touch-action:manipulation}
+main,.container,.painel,.painel-secundario,section,article,aside,form,fieldset{min-width:0}
+.container{width:min(var(--bisno-page-max),calc(100% - 2*var(--bisno-page-gutter)))!important;margin-inline:auto!important}
+#mensagem{max-width:100%;overflow-wrap:anywhere}
+#area-autenticacao,#area-conta,#area-notificacoes,#area-mensagens,#perfil-vendedor,#area-meus-anuncios,#area-loja,#area-admin,#area-publicar,#area-produtos,#area-diretorio-lojas,#area-pedidos-procura{min-width:0!important;max-width:100%!important}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #b7e68b!important;outline-offset:3px}
+.topo{width:100%;max-width:100%;z-index:100}
+.topo-conteudo{width:min(var(--bisno-page-max),calc(100% - 2*var(--bisno-page-gutter)))!important;min-width:0!important;gap:clamp(10px,1.8vw,24px)!important}
+.logo,.logo-texto{min-width:0}.topo-slogan{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bisno-banner-anuncios{width:100%;max-width:100%;min-width:0;overflow:hidden;isolation:isolate}
+.bisno-banner-texto{min-width:0;max-width:min(100%,760px)}
+#bisno-banner-titulo,#bisno-banner-descricao{overflow-wrap:anywhere}
+.bisno-categorias-rapidas{width:100%;max-width:100%;min-width:0}
+.bisno-categorias-lista{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%;min-width:0}
+.bisno-categorias-lista>button{min-width:0;max-width:100%}
+.bisno-categorias-lista .categoria-label{display:block;max-width:100%;overflow-wrap:anywhere;text-align:center}
+#area-produtos #lista-produtos.lista-produtos{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch;gap:clamp(12px,1.6vw,20px)!important;width:100%;min-width:0}
+#area-produtos #lista-produtos>*{min-width:0;max-width:100%}
+#area-produtos #lista-produtos .cartao-produto,#area-produtos #lista-produtos .bisno-product-card{width:100%;min-width:0;max-width:100%;height:100%}
+.cartao-produto .imagem-produto,.bisno-product-media img{display:block;width:100%;max-width:100%;height:auto;object-fit:cover}
+.cartao-produto h2,.cartao-produto h3,.cartao-produto p,.bisno-product-info,.bisno-product-info *{min-width:0;overflow-wrap:anywhere}
+.cabecalho-produtos,.filtros-produtos{min-width:0;max-width:100%}
+.filtros-produtos>*{min-width:0;max-width:100%}
+form,.painel,.painel-secundario,.bisno-store-form,.bisno-perfil-form{max-width:100%;min-width:0}
+form input,form select,form textarea,.bisno-store-form input,.bisno-store-form textarea,.bisno-perfil-form input,.bisno-perfil-form textarea{width:100%;max-width:100%;min-width:0}
+#lista-mensagens,#lista-conversas,#lista-notificacoes,#lista-meus-anuncios,#loja-produtos,#lista-anuncios-minha-loja,#lista-diretorio-lojas,#lista-pedidos-procura{min-width:0;max-width:100%}
+.bisno-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);min-width:0}
+.bisno-directory-grid>*{min-width:0;max-width:100%}
+table{width:100%;max-width:100%;border-collapse:collapse}
+.table-responsive,.tabela-responsiva{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+dialog,.modal,.painel-pesquisa-overlay,.bisno-menu-overlay{max-width:min(calc(100vw - 24px),760px)}
+.painel-pesquisa-overlay,.bisno-menu-overlay{overscroll-behavior:contain}
+@media(max-width:720px){
+ html{scroll-padding-top:76px}
+ body{padding-bottom:calc(68px + var(--bisno-mobile-nav-safe) + 18px)!important}
+ .topo-conteudo{width:calc(100% - 24px)!important;min-height:64px!important;gap:8px!important}
+ .topo-slogan,.topo-admin-link{display:none!important}.logo{flex:1 1 auto}
+ #botao-abrir-menu,#botao-abrir-pesquisa{width:42px!important;height:42px!important;flex:0 0 42px!important}
+ .container{width:calc(100% - 24px)!important;margin:12px auto 22px!important}
+ .bisno-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:999!important;width:100%!important;max-width:none!important;margin:0!important;padding:7px 6px calc(7px + var(--bisno-mobile-nav-safe))!important;border-radius:18px 18px 0 0!important;transform:none!important}
+ .bisno-nav-inner{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:stretch!important;justify-items:stretch!important;gap:2px!important;width:100%!important;max-width:560px!important;min-width:0!important;margin:0 auto!important}
+ .bisno-nav-inner>a,.bisno-nav-inner>button{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:52px!important;height:52px!important;margin:0!important;padding:4px 1px!important;gap:3px!important;overflow:visible!important;text-align:center!important;white-space:normal!important;writing-mode:horizontal-tb!important}
+ .bisno-nav-inner .nav-icon,.bisno-nav-inner .nav-svg-icon{display:block!important;flex:0 0 21px!important;width:21px!important;height:21px!important;max-width:21px!important;max-height:21px!important;margin:0 auto!important}
+ .bisno-nav-inner>a>span:last-child,.bisno-nav-inner>button>.nav-social-label,.bisno-nav-inner>button>span:not(.nav-icon):not(.nav-count){display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;font-size:clamp(9px,2.7vw,11px)!important;line-height:1.15!important;font-weight:600!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;writing-mode:horizontal-tb!important}
+ .bisno-nav-inner .nav-publish{border-radius:14px!important;min-height:52px!important;height:52px!important}
+ .bisno-nav-inner .nav-count{position:absolute!important;top:1px!important;right:calc(50% - 22px)!important;min-width:15px!important;height:15px!important;padding:0 3px!important;font-size:9px!important;line-height:15px!important}
+ .bisno-banner-anuncios{min-height:clamp(190px,54vw,250px)!important;padding:clamp(18px,5vw,26px)!important;border-radius:18px!important}
+ #bisno-banner-destaque .bisno-banner-texto{width:100%!important;max-width:100%!important}
+ #bisno-banner-destaque h2{max-width:100%!important;font-size:clamp(27px,7.5vw,38px)!important;line-height:1.08!important;overflow-wrap:anywhere}
+ #bisno-banner-destaque p{max-width:min(100%,430px)!important;font-size:clamp(12px,3.4vw,14px)!important;line-height:1.5!important}
+ .bisno-categorias-rapidas{margin:16px 0 22px!important;padding:16px!important}
+ .bisno-categorias-lista{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ .bisno-categorias-lista>button{min-height:88px!important;padding:10px 5px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+ .bisno-categorias-lista>button svg{width:24px!important;height:24px!important;flex:0 0 24px!important}
+ .bisno-categorias-lista .categoria-label{font-size:clamp(9px,2.8vw,11px)!important;line-height:1.2!important}
+ #area-produtos #lista-produtos.lista-produtos{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #area-produtos #lista-produtos .cartao-produto,#area-produtos #lista-produtos .bisno-product-card{border-radius:14px!important}
+ #area-produtos #lista-produtos .imagem-produto,#area-produtos #lista-produtos .bisno-product-media img{aspect-ratio:1/1!important;object-fit:cover!important}
+ #area-produtos #lista-produtos .cartao-produto-conteudo,#area-produtos #lista-produtos .bisno-product-info{padding:9px!important}
+ #area-produtos #lista-produtos .bisno-card-favorite{top:7px!important;right:7px!important;width:32px!important;height:32px!important}
+ .bisno-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .filtros-produtos{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .filtros-produtos>*{width:100%!important;min-width:0!important}
+ .painel-pesquisa-overlay,.bisno-menu-overlay{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 12px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+ .painel,.painel-secundario{padding:clamp(12px,3.5vw,18px)!important}
+ .bisno-store-form,.bisno-perfil-form{grid-template-columns:minmax(0,1fr)!important}
+ .bisno-store-form-actions,.bisno-perfil-topo-acoes{flex-wrap:wrap!important}
+ #area-admin .admin-lista{max-width:100%;overflow-x:auto}
+}
+@media(max-width:390px){
+ .container,.topo-conteudo{width:calc(100% - 20px)!important}
+ .bisno-nav{padding-inline:3px!important}.bisno-nav-inner{gap:1px!important}
+ .bisno-nav-inner>a,.bisno-nav-inner>button{padding-inline:0!important}
+ .bisno-nav-inner>a>span:last-child,.bisno-nav-inner>button>.nav-social-label,.bisno-nav-inner>button>span:not(.nav-icon):not(.nav-count){font-size:9px!important}
+ .bisno-categorias-lista{gap:7px!important}.bisno-categorias-lista>button{min-height:80px!important}
+ #area-produtos #lista-produtos.lista-produtos{gap:8px!important}
+ #area-produtos #lista-produtos .cartao-produto-conteudo,#area-produtos #lista-produtos .bisno-product-info{padding:8px!important}
+}
+@media(max-width:340px){
+ .bisno-nav-inner>a>span:last-child,.bisno-nav-inner>button>.nav-social-label,.bisno-nav-inner>button>span:not(.nav-icon):not(.nav-count){font-size:8px!important}
+ .bisno-nav-inner .nav-icon,.bisno-nav-inner .nav-svg-icon{width:19px!important;height:19px!important;flex-basis:19px!important}
+ .bisno-categorias-rapidas{padding:12px!important}.bisno-categorias-lista>button{min-height:74px!important}
+ #area-produtos #lista-produtos.lista-produtos{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:721px) and (max-width:1099px){
+ .container{width:calc(100% - 40px)!important}
+ #area-produtos #lista-produtos.lista-produtos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .bisno-categorias-lista{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .bisno-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bisno-nav{width:min(100%,900px)!important}
+}
+@media(min-width:1100px){
+ .container{width:min(var(--bisno-page-max),calc(100% - 64px))!important}
+ .bisno-nav{max-width:1100px!important}
+ .bisno-banner-anuncios{min-height:clamp(250px,25vw,360px)}
+}
+@media(min-width:1500px){
+ :root{--bisno-page-max:1400px}
+ #area-produtos #lista-produtos.lista-produtos{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .bisno-directory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:900px) and (orientation:landscape){
+ .bisno-banner-anuncios{min-height:170px!important}
+ .bisno-categorias-lista{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ #area-produtos #lista-produtos.lista-produtos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .bisno-nav-inner{max-width:680px!important}
+}
+@media(hover:none) and (pointer:coarse){button,a,[role=button]{min-height:40px}.cartao-produto:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){:where(button,a,input,select,textarea):focus-visible{outline:2px solid Highlight!important}}
