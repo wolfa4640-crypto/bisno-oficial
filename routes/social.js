@@ -76,6 +76,31 @@ db.exec(`
 `);
 
 
+// Favoritos persistentes do utilizador autenticado.
+router.get("/favorites", async (req, res) => {
+  const userId = Number(req.session.userId);
+  const rows = await db.prepare("SELECT product_id FROM product_favorites WHERE user_id = ? ORDER BY created_at DESC").all(userId);
+  res.json({ favorites: rows.map(row => Number(row.product_id)) });
+});
+
+router.post("/products/:id/favorite", async (req, res) => {
+  const productId = Number(req.params.id);
+  const userId = Number(req.session.userId);
+  if (!Number.isSafeInteger(productId) || productId < 1) return res.status(400).json({ erro: "Anúncio inválido." });
+  const product = await db.prepare("SELECT id FROM products WHERE id = ?").get(productId);
+  if (!product) return res.status(404).json({ erro: "Anúncio não encontrado." });
+  await db.prepare("INSERT OR IGNORE INTO product_favorites (user_id, product_id) VALUES (?, ?)").run(userId, productId);
+  res.json({ favorite: true, product_id: productId, mensagem: "Anúncio guardado nos favoritos." });
+});
+
+router.delete("/products/:id/favorite", async (req, res) => {
+  const productId = Number(req.params.id);
+  const userId = Number(req.session.userId);
+  if (!Number.isSafeInteger(productId) || productId < 1) return res.status(400).json({ erro: "Anúncio inválido." });
+  await db.prepare("DELETE FROM product_favorites WHERE user_id = ? AND product_id = ?").run(userId, productId);
+  res.json({ favorite: false, product_id: productId, mensagem: "Anúncio removido dos favoritos." });
+});
+
 // Contar interesses de um anúncio — consulta pública.
 router.get("/products/:id/interests", async (req, res) => {
   const productId = Number(req.params.id);

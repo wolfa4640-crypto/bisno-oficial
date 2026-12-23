@@ -17,6 +17,7 @@
 let utilizadorAtual = null;
 
 let todosProdutos = [];
+let produtosFavoritos = new Set();
 
 let vendedorPublicoAtual = null;
 
@@ -1079,6 +1080,7 @@ function cartaoProduto(produto) {
           loading="lazy"
           onerror="this.onerror=null;this.src='${IMAGEM_PADRAO}'"
         >
+        <button type="button" class="bisno-card-favorite" data-favorito="${escaparHTML(id)}" aria-pressed="${produtosFavoritos.has(String(id))}" aria-label="${produtosFavoritos.has(String(id)) ? "Remover dos favoritos" : "Guardar nos favoritos"}" title="${produtosFavoritos.has(String(id)) ? "Remover dos favoritos" : "Guardar nos favoritos"}"><span aria-hidden="true">${produtosFavoritos.has(String(id)) ? "♥" : "♡"}</span></button>
         <button type="button" class="bisno-card-interest" data-interesse="${escaparHTML(id)}" aria-pressed="false" aria-label="Tenho interesse neste produto" title="Tenho interesse"><span class="bisno-interest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.2 11.1V5.4a1.8 1.8 0 0 1 3.6 0v5.1-6.1a1.7 1.7 0 0 1 3.4 0v6.1-4.2a1.6 1.6 0 0 1 3.2 0v5.2-2.1a1.6 1.6 0 0 1 3.2 0v5.2c0 4.1-2.7 6.8-6.7 6.8h-1.8c-2.3 0-3.7-1-5-2.8l-3-4.1a1.8 1.8 0 0 1 2.9-2.1l2.2 2.4" transform="translate(-1.5 -1) scale(.94)" /></svg></span><span class="bisno-interest-count" data-total-interesses="${escaparHTML(id)}">0</span></button>
         ${visualizacoes > 0 ? `<span class="bisno-views-badge" aria-label="${visualizacoes} visualizações">👁 ${escaparHTML(visualizacoes.toLocaleString("pt-AO"))}</span>` : ""}
         ${condicao ? `<span class="bisno-condition-badge">${escaparHTML(condicao)}</span>` : ""}
@@ -1177,6 +1179,7 @@ async function carregarProdutos() {
   try {
     const dados = await pedidoAPI("/api/products");
     todosProdutos = dados.produtos ?? dados.products ?? [];
+    if (utilizadorAtual) await carregarFavoritos();
     aplicarFiltros();
     lista.setAttribute("aria-busy", "false");
 
@@ -1220,6 +1223,36 @@ function normalizarTexto(valor) {
     .trim();
 }
 
+async function carregarFavoritos() {
+  if (!utilizadorAtual) { produtosFavoritos = new Set(); return; }
+  try {
+    const dados = await pedidoAPI("/api/social/favorites");
+    produtosFavoritos = new Set((dados.favorites || []).map(id => String(id)));
+  } catch (erro) { console.warn("Não foi possível carregar os favoritos:", erro.message); }
+}
+
+async function alternarFavorito(id, botao) {
+  if (!exigirLogin()) return;
+  const key = String(id);
+  const jaGuardado = produtosFavoritos.has(key);
+  if (botao) botao.disabled = true;
+  try {
+    const dados = await pedidoAPI("/api/social/products/" + encodeURIComponent(id) + "/favorite", { method: jaGuardado ? "DELETE" : "POST" });
+    if (dados.favorite) produtosFavoritos.add(key); else produtosFavoritos.delete(key);
+    document.querySelectorAll("[data-favorito]").forEach(item => {
+      if (String(item.dataset.favorito) !== key) return;
+      item.setAttribute("aria-pressed", String(Boolean(dados.favorite)));
+      item.setAttribute("aria-label", dados.favorite ? "Remover dos favoritos" : "Guardar nos favoritos");
+      item.title = dados.favorite ? "Remover dos favoritos" : "Guardar nos favoritos";
+      const icon = item.querySelector("span");
+      if (icon) icon.textContent = dados.favorite ? "♥" : "♡";
+    });
+    if ($("#filtro-favoritos")?.value === "sim") aplicarFiltros();
+    mostrarMensagem(dados.mensagem || (dados.favorite ? "Anúncio guardado." : "Anúncio removido."), "sucesso");
+  } catch (erro) { mostrarMensagem(erro.message || "Não foi possível atualizar os favoritos.", "erro"); }
+  finally { if (botao) botao.disabled = false; }
+}
+
 function aplicarFiltros() {
   const lista = $("#lista-produtos");
   if (!lista) return;
@@ -1229,6 +1262,8 @@ function aplicarFiltros() {
   const cidade = normalizarTexto($("#filtro-cidade")?.value);
   const precoMaximo = $("#filtro-preco")?.value;
   const ordenar = $("#ordenar-produtos")?.value ?? "";
+  const apenasFavoritos = $("#filtro-favoritos")?.value === "sim";
+  if (apenasFavoritos && !utilizadorAtual) { mostrarAba("login"); abrirPagina("area-autenticacao"); return; }
 
   let produtos = todosProdutos.filter(produto => {
     const texto = normalizarTexto([
@@ -1239,6 +1274,7 @@ function aplicarFiltros() {
       produto.neighborhood
     ].join(" "));
 
+    if (apenasFavoritos && !produtosFavoritos.has(String(obterIdProduto(produto)))) return false;
     if (pesquisa && !texto.includes(pesquisa)) return false;
     if (categoria && produto.category !== categoria) return false;
 
@@ -1262,6 +1298,10 @@ function aplicarFiltros() {
     produtos.sort((a, b) => numero(a.price) - numero(b.price));
   } else if (ordenar === "maior") {
     produtos.sort((a, b) => numero(b.price) - numero(a.price));
+  } else if (ordenar === "recentes") {
+    produtos.sort((a, b) => new Date(b.created_at || b.createdAt || 0).getTime() - new Date(a.created_at || a.createdAt || 0).getTime());
+  } else if (ordenar === "antigos") {
+    produtos.sort((a, b) => new Date(a.created_at || a.createdAt || 0).getTime() - new Date(b.created_at || b.createdAt || 0).getTime());
   }
 
   const resultadoContagem = $("#resultado-contagem");
@@ -2693,6 +2733,9 @@ function configurarEventosProdutos() {
 
 
 
+    const favorito = evento.target.closest("[data-favorito]");
+    if (favorito) { alternarFavorito(favorito.dataset.favorito, favorito); return; }
+
     const interesse = evento.target.closest("[data-interesse]");
 
     if (interesse) {
@@ -3512,6 +3555,7 @@ function configurarMenuPublicacao() {
     if (action === "accessibility") { document.body.classList.toggle("bisno-acessibilidade-grande"); mostrarMensagem(document.body.classList.contains("bisno-acessibilidade-grande") ? "Texto ampliado ativado." : "Texto ampliado desativado.", "info"); return; }
     if (!utilizadorAtual) { mostrarAba("login"); abrirPagina("area-autenticacao"); return; }
     if (action === "notifications") { abrirPagina("area-notificacoes"); abrirNotificacoesEMarcarLidas(); }
+    else if (action === "favorites") { const filtro = $("#filtro-favoritos"); if (filtro) filtro.value = "sim"; abrirPagina("area-produtos"); aplicarFiltros(); }
     else if (action === "messages") { abrirPagina("area-mensagens"); atualizarConversas(); }
     else if (action === "stores") { abrirPagina("area-diretorio-lojas"); carregarDiretorioLojas(); }
     else if (action === "wanted") { abrirPagina("area-pedidos-procura"); window.bisnoCarregarPedidosProcura?.(); }

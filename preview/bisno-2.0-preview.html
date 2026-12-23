@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09130e"><title>BISNO 2.0 — Pré-visualização</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09130e;--surface:#122118;--raised:#192a20;--border:#2c4032;--text:#edf3ed;--muted:#aab8ad;--accent:#a9d978;--accent-soft:#c7e6a6;--shadow:0 14px 34px #0004}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% -12%,#5d8b5222,transparent 38rem),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px max(16px,calc((100% - 1120px)/2));background:#09130ef2;border-bottom:1px solid #a9d97825;backdrop-filter:blur(18px)}
+.menu,.search{width:43px;height:43px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:21px}
+.brand{font:700 27px 'Space Grotesk';letter-spacing:-1px}.tagline{color:#8d9e91;font-size:12px;margin-left:8px}.search{margin-left:auto}
+main{max-width:1120px;margin:24px auto;padding:0 18px 30px}
+.hero{position:relative;overflow:hidden;min-height:235px;padding:32px;border:1px solid #a9d97835;border-radius:23px;background:radial-gradient(ellipse at 88% 18%,#9bcf6b33,transparent 42%),linear-gradient(120deg,#1b3524,#0f1d14 75%);box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+h1{max-width:620px;margin:14px 0 9px;font:700 clamp(30px,5vw,46px)/1.04 'Space Grotesk';letter-spacing:-1.5px}
+.hero p{max-width:530px;color:#c2d0c4;line-height:1.6}
+.cta{display:inline-flex;margin-top:12px;padding:12px 18px;border-radius:12px;background:var(--accent);color:#152414;font-weight:800}
+.section{margin-top:30px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section h2{margin:0;font:700 25px 'Space Grotesk';letter-spacing:-.6px}.section-head p{margin:5px 0 0;color:#8d9e91}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}.category{min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;border:1px solid var(--border);border-radius:17px;background:linear-gradient(150deg,#1a2d20,#142319);transition:.22s}.category:hover{transform:translateY(-3px);border-color:#83b65f;background:#223b29}.category b{font-size:12px}.glyph{color:var(--accent);font-size:26px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{overflow:hidden;border:1px solid var(--border);border-radius:17px;background:linear-gradient(155deg,#17291e,#101c15);transition:.22s}.product:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#a9d97880}.photo{height:175px;display:grid;place-items:center;background:linear-gradient(145deg,#263d2d,#142319);font-size:48px}.info{padding:13px}.label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}.info h3{margin:6px 0;color:var(--text);font-size:15px}.price{color:var(--accent-soft);font-size:19px;font-weight:800}.meta{color:var(--muted);font-size:11px;margin-top:7px}.actions{display:flex;gap:7px;margin-top:12px}.actions span{flex:1;padding:9px 4px;border-radius:10px;text-align:center;font-size:11px;font-weight:700;background:#24382a;color:#eaf2ea}.actions span:last-child{background:#28794d;color:#fff}
+nav{position:sticky;bottom:10px;z-index:3;max-width:800px;margin:32px auto 0;padding:8px;border:1px solid #a9d97830;border-radius:17px;background:#0a140ef5;box-shadow:0 10px 32px #0007;backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+nav a{min-width:0;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#aebdb1;text-decoration:none;border-radius:12px;font-size:10px;font-weight:700}
+nav a.active{color:var(--accent-soft);background:#a9d97818}nav .publish{background:var(--accent);color:#152414;font-weight:900}
+nav i{font-style:normal;font-size:21px;line-height:1}
+@media(max-width:760px){header{padding:10px 12px}.tagline{display:none}main{margin:14px auto;padding:0 12px 20px}.hero{padding:24px 20px;min-height:215px;border-radius:18px}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.category{min-height:92px}.category b{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:auto;aspect-ratio:1/1}.info{padding:10px}.info h3{font-size:13px}.price{font-size:16px}.actions{flex-direction:column}nav{position:fixed;bottom:0;left:0;right:0;max-width:none;margin:0;border:0;border-top:1px solid #a9d97830;border-radius:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));grid-template-columns:repeat(6,minmax(0,1fr));box-shadow:0 -10px 30px #0008}nav a{min-height:52px;font-size:9px}body{padding-bottom:82px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header><button class="menu" aria-label="Menu">☰</button><div class="brand">Bisno.</div><div class="tagline">Compra e vende em Angola</div><button class="search" aria-label="Pesquisar">⌕</button></header>
+<main><p style="margin:0 0 12px;color:#9eae9f;font-size:11px">Pré-visualização conceptual · produtos e preços abaixo são demonstrativos, não anúncios reais.</p>
+<section class="hero"><div class="eyebrow">O teu mercado, num só lugar</div><h1>Encontra o que procuras. Descobre novas oportunidades.</h1><p>Explora produtos, conhece lojas angolanas e fala diretamente com vendedores. Simples, próximo e sem complicações.</p><span class="cta">Explorar anúncios&nbsp; →</span></section>
+<section class="section"><div class="section-head"><div><h2>Explorar categorias</h2><p>Encontra rapidamente o que precisas.</p></div></div><div class="categories">
+<div class="category"><span class="glyph">▯</span><b>Telemóveis</b></div><div class="category"><span class="glyph">▣</span><b>Informática</b></div><div class="category"><span class="glyph">◇</span><b>Moda</b></div><div class="category"><span class="glyph">⌑</span><b>Veículos</b></div><div class="category"><span class="glyph">⌂</span><b>Casa e Jardim</b></div><div class="category"><span class="glyph">▤</span><b>Lojas</b></div>
+</div></section>
+<section class="section"><div class="section-head"><div><h2>Anúncios recentes</h2><p>Produtos publicados por vendedores em Angola.</p></div></div><div class="products">
+<article class="product"><div class="photo">📱</div><div class="info"><div class="label">Telemóveis · Usado</div><h3>Smartphone Android</h3><div class="price">85 000 Kz</div><div class="meta">📍 Luanda · Vendedor</div><div class="actions"><span>Mensagem</span><span>WhatsApp</span></div></div></article>
+<article class="product"><div class="photo">💻</div><div class="info"><div class="label">Informática · Usado</div><h3>Computador portátil</h3><div class="price">210 000 Kz</div><div class="meta">📍 Benguela · Vendedor</div><div class="actions"><span>Mensagem</span><span>WhatsApp</span></div></div></article>
+<article class="product"><div class="photo">👟</div><div class="info"><div class="label">Moda · Novo</div><h3>Ténis desportivos</h3><div class="price">32 000 Kz</div><div class="meta">📍 Huambo · Vendedor</div><div class="actions"><span>Mensagem</span><span>WhatsApp</span></div></div></article>
+<article class="product"><div class="photo">🪑</div><div class="info"><div class="label">Casa · Novo</div><h3>Cadeira moderna</h3><div class="price">45 000 Kz</div><div class="meta">📍 Luanda · Vendedor</div><div class="actions"><span>Mensagem</span><span>WhatsApp</span></div></div></article>
+</div></section>
+<nav aria-label="Navegação inferior"><a class="active"><i>⌂</i>Início</a><a><i>♧</i>Avisos</a><a class="publish"><i>＋</i>Publicar</a><a><i>▢</i>Chat</a><a><i>♙</i>Perfil</a><a><i>▤</i>Loja</a></nav>
+</main></body></html>

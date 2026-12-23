@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "public", "bisno-unified.css"), "utf8");
 const script = fs.readFileSync(path.join(root, "public", "script.js"), "utf8");
+const adminHtml = fs.readFileSync(path.join(root, "admin", "index.html"), "utf8");
 
 test("a página principal carrega apenas o sistema visual unificado", () => {
   const stylesheets = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)];
@@ -42,4 +43,31 @@ test("os fluxos essenciais de publicação continuam ligados", () => {
   assert.match(html, /id=["']form-pedido-procura["']/);
   assert.match(script, /pedidoAPI\("\/api\/products"/);
   assert.match(script, /pedidoAPI\("\/api\/wanted"/);
+});
+
+test("responsive layer covers narrow phones, mobile, tablet and large desktop", () => {
+  assert.match(css, /BISNO RESPONSIVE QUALITY LAYER/);
+  assert.match(css, /@media\s*\(max-width:\s*720px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*390px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*340px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*721px\)\s*and\s*\(max-width:\s*1099px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*1500px\)/);
+  assert.match(css, /grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)/);
+  assert.match(css, /grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /safe-area-inset-bottom/);
+  assert.match(css, /overflow-x:\s*clip/);
+  assert.match(css, /prefers-reduced-motion/);
+});
+
+test("price filter uses a valid document query root", () => {
+  assert.match(script, /const precoMaximo = \$\("#filtro-preco"\)\?\.value;/);
+  assert.doesNotMatch(script, /\$\("#filtro-preco",\s*"#filtro-favoritos"\)/);
+});
+
+test("admin dashboard remains usable on phone and tablet widths", () => {
+  assert.match(adminHtml, /@media\(max-width:850px\)/);
+  assert.match(adminHtml, /@media\(max-width:480px\)/);
+  assert.match(adminHtml, /@media\(max-width:340px\)/);
+  assert.match(adminHtml, /overflow-x:auto/);
+  assert.match(adminHtml, /grid-template-columns:minmax\(0,1fr\)/);
 });
