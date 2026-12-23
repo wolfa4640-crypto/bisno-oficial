@@ -5934,3 +5934,24 @@ hr{border-color:rgba(255,255,255,.09)!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Favoritos: ação secundária clara, sem competir com o interesse no anúncio. */
+#area-produtos #lista-produtos .bisno-card-favorite{
+  position:absolute!important;top:10px!important;right:10px!important;z-index:3!important;
+  display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+  padding:0!important;border:1px solid rgba(255,255,255,.58)!important;border-radius:50%!important;
+  background:rgba(12,24,17,.78)!important;color:#f4f7f1!important;font-size:22px!important;
+  line-height:1!important;backdrop-filter:blur(8px)!important;
+  box-shadow:0 2px 9px rgba(0,0,0,.22)!important;cursor:pointer!important;
+  transition:transform .18s ease,background .18s ease,color .18s ease!important;
+}
+#area-produtos #lista-produtos .bisno-card-favorite[aria-pressed="true"]{
+  background:#a9d978!important;color:#172518!important;border-color:#d1edb4!important;
+}
+#area-produtos #lista-produtos .bisno-card-favorite:active{transform:scale(.92)!important}
+#area-produtos #lista-produtos .bisno-card-favorite:focus-visible{
+  outline:3px solid #d1edb4!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #area-produtos #lista-produtos .bisno-card-favorite{transition:none!important}
+}
