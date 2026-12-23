@@ -59,6 +59,11 @@ test("responsive layer covers narrow phones, mobile, tablet and large desktop", 
   assert.match(css, /prefers-reduced-motion/);
 });
 
+test("price filter uses a valid document query root", () => {
+  assert.match(script, /const precoMaximo = \$\("#filtro-preco"\)\?\.value;/);
+  assert.doesNotMatch(script, /\$\("#filtro-preco",\s*"#filtro-favoritos"\)/);
+});
+
 test("admin dashboard remains usable on phone and tablet widths", () => {
   assert.match(adminHtml, /@media\(max-width:850px\)/);
   assert.match(adminHtml, /@media\(max-width:480px\)/);
