@@ -46,6 +46,57 @@ td{border-color:#293a30!important;color:#dce7de}
 .expense-row,.admin-order{border-color:#2b3d32!important;background:#13241a!important;color:#e6efe8}
 @media(max-width:850px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto;border-right:0;border-bottom:1px solid rgba(185,243,107,.18);padding:18px}.sub{margin-bottom:12px}.main{padding:16px}.nav{gap:5px}.nav button{min-height:55px}.toolbar{margin-top:12px}}
 @media(max-width:440px){.main{padding:12px}.side{padding:14px 10px}.card{padding:12px}.card strong{font-size:21px}}
+
+/* Admin responsive refinement */
+html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
+.shell,.main,.side,.panel,.card{min-width:0;max-width:100%}
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.toolbar,.tools,.actions,.pagination,.top{min-width:0;max-width:100%;flex-wrap:wrap}
+.tools input,.tools select{flex:1 1 150px;min-width:0;max-width:100%}
+.cards>*{min-width:0;overflow-wrap:anywhere}
+.login-overlay{overflow-y:auto;overscroll-behavior:contain}
+.login-box{width:min(430px,100%);max-height:calc(100dvh - 32px);overflow-y:auto}
+@media(max-width:850px){
+ .shell{display:grid;grid-template-columns:minmax(0,1fr)!important}
+ .side{position:relative!important;top:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:16px!important}
+ .nav{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%;max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 1px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ .nav button{position:relative!important;flex:0 0 88px!important;width:88px!important;min-width:88px!important;min-height:70px!important;white-space:normal!important;scroll-snap-align:start}
+ .nav-item-label{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%;min-width:0}
+ .nav-badge{top:1px!important;right:3px!important}
+ .logout{flex:0 0 auto!important;width:auto!important;margin:8px 0 0!important}
+ .main{padding:clamp(12px,3vw,22px)!important}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .chartrow{grid-template-columns:minmax(0,1fr)!important}
+ .top{align-items:flex-start!important}
+}
+@media(max-width:480px){
+ .side{padding:13px 10px!important}
+ .brand{font-size:21px!important}
+ .sub{display:block!important;margin:4px 8px 10px!important}
+ .main{padding:12px!important}
+ .top{gap:10px!important;margin-bottom:14px!important}
+ .top h1{font-size:clamp(20px,6vw,25px)!important;line-height:1.15}
+ .toolbar{gap:6px!important}
+ .toolbar button,.tools button{min-height:40px}
+ .cards{gap:9px!important;margin:14px 0!important}
+ .card,.panel{padding:12px!important;border-radius:13px!important}
+ .card strong{font-size:clamp(19px,6vw,24px)!important;overflow-wrap:anywhere}
+ .tools{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ .tools input,.tools select{width:100%!important;min-width:0!important}
+ th,td{padding:9px 8px!important;font-size:12px!important}
+ .pagination{gap:8px!important;align-items:flex-start!important}
+ .login-overlay{padding:12px!important}
+ .login-box{padding:20px!important;border-radius:16px!important}
+}
+@media(max-width:340px){
+ .cards{grid-template-columns:minmax(0,1fr)!important}
+ .nav button{flex-basis:80px!important;width:80px!important;min-width:80px!important}
+ .main{padding:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 
 </head><body><div id="admin-login" class="login-overlay" hidden><div class="login-box"><div style="font-size:13px;font-weight:800;color:#176b45;margin-bottom:12px">BISNO · ÁREA RESTRITA</div><h2>Entrar na administração</h2><p>Inicia sessão com a conta autorizada como administradora para gerir utilizadores, anúncios e pedidos de recuperação.</p><form id="admin-login-form"><label for="admin-email">E-mail administrativo</label><input id="admin-email" name="email" type="email" autocomplete="username" required><label for="admin-password">Palavra-passe</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required><button type="submit" id="admin-login-submit">Iniciar sessão</button><div id="admin-login-message" class="muted" role="status"></div></form><button class="secondary" style="margin-top:14px" onclick="location.href='/'">Voltar ao Bisno</button></div></div><div class="shell"><aside class="side"><div class="brand">Bisno <span style="color:#9bd4b4">Admin</span></div><p class="sub">Painel privado de gestão</p><nav class="nav"><button class="active" data-tab="overview" aria-label="Visão geral" title="Visão geral"><span class="nav-item-label"><span class="nav-icon" aria-hidden="true">▦</span><span>Início</span></span></button><button data-tab="users" aria-label="Utilizadores" title="Utilizadores"><span class="nav-item-label"><span class="nav-icon" aria-hidden="true">♙</span><span>Utilizadores</span></span></button><button data-tab="products" aria-label="Anúncios" title="Anúncios"><span class="nav-item-label"><span class="nav-icon" aria-hidden="true">▤</span><span>Anúncios</span></span></button><button data-tab="recoveries" aria-label="Recuperação de palavra-passe" title="Recuperação de palavra-passe"><span class="nav-item-label"><span class="nav-icon" aria-hidden="true">🔑</span><span>Recuperação</span></span><b id="recovery-badge" class="nav-badge">0</b></button><button data-tab="audit" aria-label="Auditoria" title="Auditoria"><span class="nav-item-label"><span class="nav-icon" aria-hidden="true">◷</span><span>Auditoria</span></span></button></nav><button class="secondary logout" id="logout">Voltar ao Bisno</button></aside><main class="main"><div class="top"><div><h1 id="title">Visão geral</h1><div class="muted">Gestão privada da plataforma</div></div><div class="toolbar"><button class="secondary" id="refresh">↻ Atualizar</button><button class="secondary" id="exportUsers">Exportar utilizadores CSV</button><button class="secondary" id="exportProducts">Exportar anúncios CSV</button><button class="secondary" id="themeToggle">◐ Tema</button><button class="secondary" id="systemCheck">Estado do sistema</button></div></div><div id="message" class="hidden"></div>
