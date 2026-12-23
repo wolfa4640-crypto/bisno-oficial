@@ -26,7 +26,7 @@
   <title>Bisno Angola | Marketplace de compra e venda</title>
   <link rel="stylesheet" href="/bisno-unified.css?v=bisno-2.0-20261223">
 
-  <script src="/script.js?v=20261124-banner-admin-v1" defer></script>
+  <script src="/script.js?v=bisno-2.0-20261223" defer></script>
   <script src="/pwa-register.js" defer></script>
 
   </head>
@@ -82,9 +82,11 @@
           placeholder="Ex.: Luanda"
         >
 
-        <label for="ordenar-produtos">Ordenar por preço</label>
+        <label for="ordenar-produtos">Ordenar anúncios</label>
         <select id="ordenar-produtos">
           <option value="">Ordem padrão</option>
+          <option value="recentes">Mais recentes primeiro</option>
+          <option value="antigos">Mais antigos primeiro</option>
           <option value="menor">Menor preço primeiro</option>
           <option value="maior">Maior preço primeiro</option>
         </select>
