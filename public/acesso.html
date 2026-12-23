@@ -14,6 +14,14 @@
 h1{font-size:25px;line-height:1.2;margin:0 0 9px;letter-spacing:-.6px} .intro{color:var(--muted);line-height:1.55;margin:0 0 22px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f0f5f1;padding:5px;border-radius:12px;margin-bottom:20px}.tabs button{border:0;border-radius:9px;padding:11px;background:transparent;color:var(--muted);font-weight:750;cursor:pointer}.tabs button.active{background:#fff;color:var(--green);box-shadow:0 2px 7px #122e1c12}
 .password-toggle{justify-self:start;border:0;background:transparent;color:var(--green);font:inherit;font-size:13px;font-weight:750;padding:5px 2px;cursor:pointer}.password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px} form{display:grid;gap:9px}form[hidden]{display:none}label{font-size:13px;font-weight:750;margin-top:5px}input{width:100%;padding:13px 14px;border:1px solid #d5e0d7;border-radius:11px;font:inherit;outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4517} .submit{margin-top:8px;padding:14px;border:0;border-radius:11px;background:var(--green);color:white;font:inherit;font-weight:800;cursor:pointer}.submit:disabled{opacity:.65;cursor:wait}.msg{margin:14px 0 0;padding:11px 12px;border-radius:10px;background:#f2f6f3;color:#344b3a;font-size:14px;line-height:1.45}.msg:empty{display:none}.note{font-size:12px;color:var(--muted);line-height:1.5;text-align:center;margin:18px 0 0}
+
+html{min-width:320px;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
+.card{width:min(100%,460px);min-width:0;max-width:100%;overflow-wrap:anywhere}
+input,button{min-width:0;max-width:100%;font:inherit}
+@media(max-width:480px){body{padding:14px!important}.card{padding:clamp(18px,5vw,26px)!important;border-radius:18px!important}h1{font-size:clamp(21px,6vw,25px)!important;overflow-wrap:anywhere}.brand{margin-bottom:18px!important}}
+@media(max-width:350px){body{padding:10px!important}.card{padding:16px!important}.brand strong,.brand b{font-size:22px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
