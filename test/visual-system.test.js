@@ -43,3 +43,17 @@ test("os fluxos essenciais de publicação continuam ligados", () => {
   assert.match(script, /pedidoAPI\("\/api\/products"/);
   assert.match(script, /pedidoAPI\("\/api\/wanted"/);
 });
+
+test("responsive layer covers narrow phones, mobile, tablet and large desktop", () => {
+  assert.match(css, /BISNO RESPONSIVE QUALITY LAYER/);
+  assert.match(css, /@media\s*\(max-width:\s*720px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*390px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*340px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*721px\)\s*and\s*\(max-width:\s*1099px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*1500px\)/);
+  assert.match(css, /grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)/);
+  assert.match(css, /grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /safe-area-inset-bottom/);
+  assert.match(css, /overflow-x:\s*clip/);
+  assert.match(css, /prefers-reduced-motion/);
+});
