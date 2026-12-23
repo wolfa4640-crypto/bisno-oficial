@@ -233,6 +233,52 @@ test("customer can follow another user's store and the count updates", async () 
   ).get(storeId, buyer));
 });
 
+test("favorites are private to each signed-in user and persist through add/remove", async () => {
+  const buyerCookie = await sessionFor(buyer);
+  const outsiderCookie = await sessionFor(outsider);
+
+  const anonymous = await fetch(base + "/favorites");
+  assert.ok([401, 403].includes(anonymous.status), "favorites must require authentication");
+
+  const add = await fetch(base + "/products/" + productId + "/favorite", {
+    method: "POST", headers: { cookie: buyerCookie }
+  });
+  assert.equal(add.status, 200);
+  assert.equal((await add.json()).favorite, true);
+
+  const duplicate = await fetch(base + "/products/" + productId + "/favorite", {
+    method: "POST", headers: { cookie: buyerCookie }
+  });
+  assert.equal(duplicate.status, 200, "adding the same favorite twice must be idempotent");
+
+  const buyerList = await fetch(base + "/favorites", { headers: { cookie: buyerCookie } });
+  assert.deepEqual((await buyerList.json()).favorites, [productId]);
+
+  const outsiderList = await fetch(base + "/favorites", { headers: { cookie: outsiderCookie } });
+  assert.deepEqual((await outsiderList.json()).favorites, [], "another account must not see the buyer's favorites");
+
+  const remove = await fetch(base + "/products/" + productId + "/favorite", {
+    method: "DELETE", headers: { cookie: buyerCookie }
+  });
+  assert.equal(remove.status, 200);
+  assert.equal((await remove.json()).favorite, false);
+
+  const afterRemove = await fetch(base + "/favorites", { headers: { cookie: buyerCookie } });
+  assert.deepEqual((await afterRemove.json()).favorites, []);
+});
+
+test("favorites reject invalid and nonexistent product identifiers", async () => {
+  const cookie = await sessionFor(buyer);
+  const invalid = await fetch(base + "/products/not-a-number/favorite", {
+    method: "POST", headers: { cookie }
+  });
+  assert.equal(invalid.status, 400);
+  const missing = await fetch(base + "/products/999999999/favorite", {
+    method: "POST", headers: { cookie }
+  });
+  assert.equal(missing.status, 404);
+});
+
 test.after(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
   await db.close();
