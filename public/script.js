@@ -1262,6 +1262,10 @@ function aplicarFiltros() {
     produtos.sort((a, b) => numero(a.price) - numero(b.price));
   } else if (ordenar === "maior") {
     produtos.sort((a, b) => numero(b.price) - numero(a.price));
+  } else if (ordenar === "recentes") {
+    produtos.sort((a, b) => new Date(b.created_at || b.createdAt || 0).getTime() - new Date(a.created_at || a.createdAt || 0).getTime());
+  } else if (ordenar === "antigos") {
+    produtos.sort((a, b) => new Date(a.created_at || a.createdAt || 0).getTime() - new Date(b.created_at || b.createdAt || 0).getTime());
   }
 
   const resultadoContagem = $("#resultado-contagem");
