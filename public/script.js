@@ -1260,8 +1260,7 @@ function aplicarFiltros() {
   const pesquisa = normalizarTexto($("#filtro-pesquisa")?.value);
   const categoria = $("#filtro-categoria")?.value ?? "";
   const cidade = normalizarTexto($("#filtro-cidade")?.value);
-  const precoMaximo = $("#filtro-preco",
-    "#filtro-favoritos")?.value;
+  const precoMaximo = $("#filtro-preco")?.value;
   const ordenar = $("#ordenar-produtos")?.value ?? "";
   const apenasFavoritos = $("#filtro-favoritos")?.value === "sim";
   if (apenasFavoritos && !utilizadorAtual) { mostrarAba("login"); abrirPagina("area-autenticacao"); return; }
