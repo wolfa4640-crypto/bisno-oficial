@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "public", "bisno-unified.css"), "utf8");
 const script = fs.readFileSync(path.join(root, "public", "script.js"), "utf8");
+const adminHtml = fs.readFileSync(path.join(root, "admin", "index.html"), "utf8");
 
 test("a página principal carrega apenas o sistema visual unificado", () => {
   const stylesheets = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)];
@@ -56,4 +57,12 @@ test("responsive layer covers narrow phones, mobile, tablet and large desktop", 
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(css, /overflow-x:\s*clip/);
   assert.match(css, /prefers-reduced-motion/);
+});
+
+test("admin dashboard remains usable on phone and tablet widths", () => {
+  assert.match(adminHtml, /@media\(max-width:850px\)/);
+  assert.match(adminHtml, /@media\(max-width:480px\)/);
+  assert.match(adminHtml, /@media\(max-width:340px\)/);
+  assert.match(adminHtml, /overflow-x:auto/);
+  assert.match(adminHtml, /grid-template-columns:minmax\(0,1fr\)/);
 });
